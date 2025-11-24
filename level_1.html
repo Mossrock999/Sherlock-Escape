@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Level 1 — The Gallery Heist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/8/84/1914_Sherlock_Holmes_book.jpg" alt="Sherlock Logo">
+      <div>
+        <h1>Level 1: The Gallery Heist</h1>
+        <p class="subtitle">Investigate the crime scene</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="panel">
+      <h2>The National Gallery</h2>
+      <img class="scene" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/National_Gallery_1847.jpg" alt="Victorian National Gallery">
+      <p class="puzzle">A priceless painting has vanished. THe Picasso is worth £134million and has only just been loaned to the gallery from the Louvre in Paris! Inspect the room carefully for clues.
+      Decode the message hidden on the torn parchment:</p>
+
+      <div class="code"></div>
+
+      <p>Enter the password to continue:</p>
+      <input id="pw" type="text" placeholder="Password">
+      <button onclick="checkPW()">Submit</button>
+      <p id="errorBox" class="parchment-error"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">&copy; Sherlock Escape Room</footer>
+
+<script>
+function checkPW(){
+  const v = document.getElementById('pw').value.trim().toLowerCase();
+  const error = document.getElementById('errorBox');
+  if(v === 'holmes'){
+    window.location.href = 'level2.html';
+  } else {
+    error.style.display = 'block';
+    error.textContent = 'Incorrect — the clue eludes you. Try again.';
+  }
+}
+</script>
+</body>
+</html>
